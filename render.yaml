@@ -1,0 +1,23 @@
+# Render static site. Render: New > Blueprint, pick this repo.
+# Set NEXT_PUBLIC_SITE_URL to the real domain (Environment tab) before launch.
+services:
+  - type: web
+    name: aarma-landing
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: out
+    envVars:
+      - key: NEXT_PUBLIC_SITE_URL
+        value: https://aarma.example
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /_next/static/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
