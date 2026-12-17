@@ -40,7 +40,7 @@ export default function TypePicker() {
         <span className="notif-icon">
           <svg width="24" height="26" viewBox="0 0 100 110" aria-hidden="true">
             <path d={SHIELD_PATH} fill="#FFFFFF" />
-            <path d={A_PATH} fill="#E00020" />
+            <path d={A_PATH} fill="#E00020" fillRule="evenodd" />
           </svg>
         </span>
         <div>

@@ -39,7 +39,7 @@ export default function Loader() {
           <span className="loader-ring" />
           <svg width="88" height="97" viewBox="0 0 100 110">
             <path className="loader-shield" pathLength={1} d={SHIELD_PATH} />
-            <path className="loader-a" d={A_PATH} />
+            <path className="loader-a" d={A_PATH} fillRule="evenodd" />
           </svg>
         </div>
         <div className="loader-name">

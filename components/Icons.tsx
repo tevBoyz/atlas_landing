@@ -1,15 +1,16 @@
 // Shared icons. The shield and "A" match the app's logo
-// (mobile/assets/branding); the "A" sits on the shield's centre line (x = 50).
+// (mobile/assets/branding): the "A" is measured from app_icon_foreground.png,
+// centred on the shield at x = 50, y = 50.5.
 
 export const SHIELD_PATH =
   "M50 4C28 4 10 9 8 20V54C8 81 30 98 50 106C70 98 92 81 92 54V20C90 9 72 4 50 4Z";
-export const A_PATH = "M46 30L28 78h10.5l3.4-9.6h16.2L61.5 78H72L54 30ZM44.8 60.2 50 45.6l5.2 14.6Z";
+export const A_PATH = "M45.8 35H54.2L64.8 66H57.6L55.5 59H44.5L42.4 66H35.2ZM45.7 53.5H54.3L50 40.9Z";
 
 export function Shield({ size = 30, inverse = false }: { size?: number; inverse?: boolean }) {
   return (
     <svg width={size} height={Math.round(size * 1.1)} viewBox="0 0 100 110" aria-hidden="true">
       <path d={SHIELD_PATH} fill={inverse ? "#FFFFFF" : "#E00020"} />
-      <path d={A_PATH} fill={inverse ? "#E00020" : "#FFFFFF"} />
+      <path d={A_PATH} fill={inverse ? "#E00020" : "#FFFFFF"} fillRule="evenodd" />
     </svg>
   );
 }
