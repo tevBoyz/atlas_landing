@@ -17,6 +17,7 @@ Preview the built site: `npx serve out` (or `python -m http.server -d out`).
 | Setting | Where | What |
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | host environment, or `.env.local` (copy `.env.example`) | The real domain. Used for canonical links, sitemap, robots and share previews. **Set it before launch.** |
+| `NEXT_PUBLIC_ALLOW_INDEXING` | host environment | Leave unset to keep search engines out (every page gets `noindex`, no sitemap in `robots.txt`). Set to `true` once the real domain is live. |
 | `APP_STORE_URL`, `GOOGLE_PLAY_URL` | `lib/site.ts` | Store links. While empty, buttons say "Coming soon". |
 
 ## Files
@@ -51,6 +52,7 @@ placeholder pages marked `noindex`.
 | To do | Where |
 |---|---|
 | Set `NEXT_PUBLIC_SITE_URL` to the domain | host environment |
+| Set `NEXT_PUBLIC_ALLOW_INDEXING=true` so search engines can list the site | host environment |
 | Store links | `lib/site.ts` |
 | Pricing question in the FAQ, once confirmed | `app/page.tsx`, `FAQS` |
 | Contact link in the footer | `components/Chrome.tsx`, footer comment |
